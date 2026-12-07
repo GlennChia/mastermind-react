@@ -13,21 +13,27 @@
  */
 export const getMoveScore = (input, answer) => {
   let correctColorLocation = 0;
-  let correctColorWrongLocation = 0;
+  const unmatchedInput = [];
+  const unmatchedAnswer = [];
   // correct color correct location
-  for (let i = 0; i < input.length; i++) {
+  for (let i = 0; i < answer.length; i++) {
     if (input[i] === answer[i]) {
       correctColorLocation += 1;
+    } else {
+      unmatchedInput.push(input[i]);
+      unmatchedAnswer.push(answer[i]);
     }
   }
-  // correct color
-  for (let i = 0; i < answer.length; i++) {
-    var inputSet = new Set(input);
-    if (inputSet.has(answer[i])) {
+  // correct color wrong location (match one-to-one so duplicates aren't overcounted)
+  let correctColorWrongLocation = 0;
+  for (let i = 0; i < unmatchedAnswer.length; i++) {
+    const matchIndex = unmatchedInput.indexOf(unmatchedAnswer[i]);
+    if (matchIndex !== -1) {
       correctColorWrongLocation += 1;
+      unmatchedInput.splice(matchIndex, 1);
     }
   }
-  correctColorWrongLocation -= correctColorLocation;
-  const incorrect = 4 - correctColorWrongLocation - correctColorLocation;
+  const incorrect =
+    answer.length - correctColorWrongLocation - correctColorLocation;
   return [incorrect, correctColorWrongLocation, correctColorLocation];
 };
