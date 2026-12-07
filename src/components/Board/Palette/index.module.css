@@ -47,31 +47,3 @@
     margin: 6px;
   }
 }
-
-.red {
-  background-color: #FF0000;
-}
-
-.green {
-  background-color: #92D050;
-}
-
-.blue {
-  background-color: #00B0F0;
-}
-
-.purple {
-  background-color: #7030A0;
-}
-
-.yellow {
-  background-color: yellow;
-}
-
-.orange {
-  background-color: orange;
-}
-
-.default {
-  background-color: #7B849C;
-}

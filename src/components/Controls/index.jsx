@@ -1,5 +1,6 @@
 import React from "react";
 import classes from "./index.module.css";
+import colorClasses from "../../styles/colors.module.css";
 
 export const Controls = ({
   setModel,
@@ -47,7 +48,7 @@ export const Controls = ({
           {displayAnswers.map((ans, index) => (
             <div
               key={index}
-              className={[classes.Circle, classes[ans]].join(" ")}
+              className={[classes.Circle, colorClasses[ans]].join(" ")}
             />
           ))}
         </div>

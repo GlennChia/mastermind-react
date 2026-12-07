@@ -1,5 +1,6 @@
 import React from "react";
 import classes from "./index.module.css";
+import colorClasses from "../../../styles/colors.module.css";
 
 export const Palette = ({ colors }) => {
   return (
@@ -8,7 +9,7 @@ export const Palette = ({ colors }) => {
         {colors.map((color, index) => (
           <div
             key={index}
-            className={[classes.Circle, classes[color]].join(" ")}
+            className={[classes.Circle, colorClasses[color]].join(" ")}
           />
         ))}
       </div>

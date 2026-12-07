@@ -1,5 +1,6 @@
 import React from "react";
 import classes from "./index.module.css";
+import colorClasses from "../../../../styles/colors.module.css";
 import tick from "../../../../assets/tick.png";
 
 export const Row = ({
@@ -37,16 +38,24 @@ export const Row = ({
           key={index}
           onClick={() => toggleColors(index)}
           disabled={!isRowActive}
-          className={[classes.Circle, classes[select]].join(" ")}
+          className={[classes.Circle, colorClasses[select]].join(" ")}
         />
       ))}
       <div>
-        <div className={[classes.SmallCircle, classes[state[0]]].join(" ")} />
-        <div className={[classes.SmallCircle, classes[state[1]]].join(" ")} />
+        <div
+          className={[classes.SmallCircle, colorClasses[state[0]]].join(" ")}
+        />
+        <div
+          className={[classes.SmallCircle, colorClasses[state[1]]].join(" ")}
+        />
       </div>
       <div>
-        <div className={[classes.SmallCircle, classes[state[2]]].join(" ")} />
-        <div className={[classes.SmallCircle, classes[state[3]]].join(" ")} />
+        <div
+          className={[classes.SmallCircle, colorClasses[state[2]]].join(" ")}
+        />
+        <div
+          className={[classes.SmallCircle, colorClasses[state[3]]].join(" ")}
+        />
       </div>
       {isRowActive ? (
         <button
