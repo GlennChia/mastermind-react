@@ -11,8 +11,14 @@ export const Row = ({
   state,
   gameStart,
   winStatus,
+  loseStatus,
   colors,
 }) => {
+  const isRowActive =
+    rowNumber === currentIndex &&
+    Boolean(gameStart) &&
+    !winStatus &&
+    !loseStatus;
   const toggleColors = (index) => {
     const tempSelection = [...row];
     const colorIndex =
@@ -30,7 +36,7 @@ export const Row = ({
         <button
           key={index}
           onClick={() => toggleColors(index)}
-          disabled={rowNumber !== currentIndex}
+          disabled={!isRowActive}
           className={[classes.Circle, classes[select]].join(" ")}
         />
       ))}
@@ -42,7 +48,7 @@ export const Row = ({
         <div className={[classes.SmallCircle, classes[state[2]]].join(" ")} />
         <div className={[classes.SmallCircle, classes[state[3]]].join(" ")} />
       </div>
-      {currentIndex === rowNumber && !winStatus && gameStart ? (
+      {isRowActive ? (
         <button
           onClick={() => {
             lockRow();
@@ -50,7 +56,7 @@ export const Row = ({
           disabled={row.includes("default")}
           className={[classes.Circle, classes.ButtonGreen].join(" ")}
         >
-          <img src={tick} className={classes.Image} />
+          <img src={tick} alt="Submit guess" className={classes.Image} />
         </button>
       ) : null}
     </div>

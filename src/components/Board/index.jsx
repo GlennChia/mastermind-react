@@ -12,6 +12,7 @@ export const Board = ({
   state,
   gameStart,
   winStatus,
+  loseStatus,
 }) => {
   return (
     <div className={classes.Overall}>
@@ -26,6 +27,7 @@ export const Board = ({
           state={state}
           gameStart={gameStart}
           winStatus={winStatus}
+          loseStatus={loseStatus}
         />
       </div>
     </div>

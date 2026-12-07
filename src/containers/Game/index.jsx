@@ -123,9 +123,12 @@ export const Game = () => {
     const tempState = [...userState];
     tempState[currentIndex] = stateColor;
     setUserState(tempState);
-    perfect === 4 ? setWinStatus(true) : null;
+    if (perfect === 4) {
+      setWinStatus(true);
+    } else if (newIndex >= userBoard.length) {
+      setLoseStatus(true);
+    }
     setCurrentIndex(newIndex);
-    newIndex >= userBoard.length && perfect < 4 ? setLoseStatus(true) : null;
   };
 
   return (
@@ -140,6 +143,7 @@ export const Game = () => {
           state={userState}
           gameStart={gameStart}
           winStatus={winStatus}
+          loseStatus={loseStatus}
         />
         <Controls
           setModel={setModel}

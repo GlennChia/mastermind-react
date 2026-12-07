@@ -10,6 +10,7 @@ export const MainBoard = ({
   state,
   gameStart,
   winStatus,
+  loseStatus,
   colors,
 }) => {
   return (
@@ -26,6 +27,7 @@ export const MainBoard = ({
             state={state[index]}
             gameStart={gameStart}
             winStatus={winStatus}
+            loseStatus={loseStatus}
             colors={colors}
           />
         ))}
