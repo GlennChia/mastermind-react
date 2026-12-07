@@ -7,7 +7,7 @@
  *
  * @example
  *
- *     const colors = ['purple', 'yellow', 'blue', 'red']
+ *     const prediction = [3, 4, 1, 0]
  *     const INDEX_COLORS = {
  *       0: "red",
  *       1: "blue",
@@ -16,7 +16,7 @@
  *       4: "yellow",
  *       5: "orange",
  *     }
- *     colorsToIndex(colors, INDEX_COLORS)
+ *     predictionToColor(prediction, INDEX_COLORS)
  */
 export const predictionToColor = (prediction, indexColors) => {
   let predictionFormatted = [];
