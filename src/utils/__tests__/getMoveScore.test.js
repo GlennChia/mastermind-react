@@ -50,4 +50,24 @@ describe("getMoveScore", () => {
     expect(semi).toBe(2); // second red and blue
     expect(incorrect).toBe(1); // green
   });
+
+  test("should not overcount duplicate colors in answer", () => {
+    const prediction = ["red", "yellow", "yellow", "yellow"];
+    const answer = ["red", "blue", "red", "purple"];
+    const [incorrect, semi, perfect] = getMoveScore(prediction, answer);
+
+    expect(perfect).toBe(1);
+    expect(semi).toBe(0);
+    expect(incorrect).toBe(3);
+  });
+
+  test("should not overcount duplicate colors in input", () => {
+    const prediction = ["red", "red", "yellow", "yellow"];
+    const answer = ["red", "blue", "green", "purple"];
+    const [incorrect, semi, perfect] = getMoveScore(prediction, answer);
+
+    expect(perfect).toBe(1);
+    expect(semi).toBe(0);
+    expect(incorrect).toBe(3);
+  });
 });
