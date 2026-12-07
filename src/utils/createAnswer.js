@@ -1,5 +1,5 @@
-var _ = require("underscore");
+import { sample } from "./sample";
 
 export const createAnswer = (colors, length) => {
-  return _.sample(colors, length);
+  return sample(colors, length);
 };

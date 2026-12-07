@@ -3,7 +3,7 @@ import { stateToColor } from "../utils/stateToColor";
 import { predictionToColor } from "../utils/predictionToColor";
 import { colorsToIndex } from "../utils/colorsToIndex";
 import { INDEX_COLORS, COLORS_INDEX } from "../constants/constants";
-var _ = require("underscore");
+import { sample } from "../utils/sample";
 
 /**
  * Returns an array of length arrayLength with unique numbers ranging from 0 to (numColors -1)
@@ -67,21 +67,19 @@ function makePrediction(permutations) {
   for (let i = 0; i < permutations.length; i++) {
     let permutationsIndex = [...Array(permutations.length).keys()];
     permutationsIndex.splice(i, 1);
-    let sample = [];
-    if (permutationsIndex.length > 100) {
-      sample = _.sample(permutationsIndex, 100);
-    } else {
-      sample = _.sample(permutationsIndex, permutationsIndex.length);
-    }
+    const sampledIndices = sample(
+      permutationsIndex,
+      Math.min(permutationsIndex.length, 100),
+    );
     let remain = 0;
-    for (let j = 0; j < sample.length; j++) {
-      let sampleValue = sample[j];
+    for (let j = 0; j < sampledIndices.length; j++) {
+      let sampleValue = sampledIndices[j];
       let [_incorrect, semi, perfect] = getMoveScore(
         permutations[sampleValue],
         permutations[i],
       );
-      for (let k = 0; k < sample.length; k++) {
-        let sampleValue2 = sample[k];
+      for (let k = 0; k < sampledIndices.length; k++) {
+        let sampleValue2 = sampledIndices[k];
         let [_incorrect2, semi2, perfect2] = getMoveScore(
           permutations[sampleValue2],
           permutations[i],
@@ -126,6 +124,9 @@ function solveMastermind(answer, numColors) {
 
   board.push(currentPrediction);
   state.push(currentState);
+  if (perfect === 4) {
+    return [board, state];
+  }
 
   while (true) {
     let tempPermutations = [];
@@ -137,6 +138,9 @@ function solveMastermind(answer, numColors) {
       }
     }
     permutations = tempPermutations;
+    if (permutations.length === 0) {
+      throw new Error("Solver unable to find solution");
+    }
     prediction = makePrediction(permutations);
     [incorrect, semi, perfect] = getMoveScore(prediction, answer);
     let currentState = stateToColor(incorrect, semi, perfect);

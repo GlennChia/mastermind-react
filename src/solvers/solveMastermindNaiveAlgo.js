@@ -26,6 +26,9 @@ function solveMastermind(answer, numColors) {
   // track moves and state
   board.push(prediction);
   state.push(currentState);
+  if (perfect === 4) {
+    return [board, state];
+  }
   // for progression management
   let previousPerfect = perfect;
   let currentSlot = 0;
