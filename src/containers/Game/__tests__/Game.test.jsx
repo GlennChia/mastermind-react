@@ -125,4 +125,27 @@ describe("Game", () => {
     expect(screen.getAllByText("0")).toHaveLength(2);
     expect(screen.getAllByText("1")).toHaveLength(1);
   });
+
+  test("hides revealed answer when starting a new game", async () => {
+    const user = userEvent.setup();
+    render(<Game />);
+
+    await user.click(screen.getByRole("button", { name: "Start Game" }));
+    const answerRow = screen.getByText("Answer:").nextElementSibling;
+    const hiddenClasses = Array.from(answerRow.children).map(
+      (el) => el.className,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Show Answer" }));
+    const revealedClasses = Array.from(answerRow.children).map(
+      (el) => el.className,
+    );
+    expect(revealedClasses).not.toEqual(hiddenClasses);
+
+    await user.click(screen.getByRole("button", { name: "Start Game" }));
+    const resetClasses = Array.from(answerRow.children).map(
+      (el) => el.className,
+    );
+    expect(resetClasses).toEqual(hiddenClasses);
+  });
 });

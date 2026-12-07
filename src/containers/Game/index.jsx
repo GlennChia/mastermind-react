@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import classes from "./index.module.css";
 import { Controls } from "../../components/Controls";
 import { Board } from "../../components/Board";
+import { INDEX_COLORS } from "../../constants/constants";
 import { createAnswer } from "../../utils/createAnswer";
 import { getMoveScore } from "../../utils/getMoveScore";
 import { stateToColor } from "../../utils/stateToColor";
@@ -9,62 +10,44 @@ import { solveMastermindNaiveAlgo } from "../../solvers/solveMastermindNaiveAlgo
 import { solveMastermindGeneticAlgo } from "../../solvers/solveMastermindGeneticAlgo";
 
 const MODELS = ["Naive", "Genetic algorithm"];
-const COLORS_5 = ["red", "blue", "green", "purple", "yellow"];
-const COLORS_6 = ["red", "blue", "green", "purple", "yellow", "orange"];
+const ALL_COLORS = Object.values(INDEX_COLORS);
 const COLOR_OPTIONS = {
-  5: COLORS_5,
-  6: COLORS_6,
+  5: ALL_COLORS.slice(0, 5),
+  6: ALL_COLORS,
 };
-const HIDDEN_COLORS = ["default", "default", "default", "default"];
-const INITIAL_BOARD = [
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-];
-const INITIAL_STATE = [
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-  ["default", "default", "default", "default"],
-];
+const BOARD_ROWS = 9;
+const CODE_LENGTH = 4;
+const HIDDEN_COLORS = Array(CODE_LENGTH).fill("default");
+const createEmptyGrid = () =>
+  Array.from({ length: BOARD_ROWS }, () => [...HIDDEN_COLORS]);
 
 export const Game = () => {
   const [model, setModel] = useState(MODELS[0]);
   const [answer, setAnswer] = useState(HIDDEN_COLORS);
   const [answerVisible, setAnswerVisible] = useState(false);
-  const [userBoard, setUserBoard] = useState(INITIAL_BOARD);
-  const [userState, setUserState] = useState(INITIAL_STATE);
+  const [userBoard, setUserBoard] = useState(createEmptyGrid);
+  const [userState, setUserState] = useState(createEmptyGrid);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [gameStart, setGameStart] = useState(false);
   const [winStatus, setWinStatus] = useState(false);
   const [loseStatus, setLoseStatus] = useState(false);
-  const [aiBoard, setAiBoard] = useState(INITIAL_BOARD);
-  const [aiState, setAiState] = useState(INITIAL_STATE);
+  const [aiBoard, setAiBoard] = useState(createEmptyGrid);
+  const [aiState, setAiState] = useState(createEmptyGrid);
   const [numColors, setNumColors] = useState(5);
-  const [colors, setColors] = useState(COLORS_5);
+  const [colors, setColors] = useState(COLOR_OPTIONS[5]);
 
   const startGame = () => {
-    const createdAnswer = createAnswer(colors, 4);
+    const createdAnswer = createAnswer(colors, CODE_LENGTH);
     setGameStart(true);
+    setAnswerVisible(false);
     setWinStatus(false);
     setLoseStatus(false);
     setCurrentIndex(0);
-    setUserBoard(INITIAL_BOARD);
-    setUserState(INITIAL_STATE);
+    setUserBoard(createEmptyGrid());
+    setUserState(createEmptyGrid());
     setAnswer(createdAnswer);
-    setAiBoard(INITIAL_BOARD);
-    setAiState(INITIAL_STATE);
+    setAiBoard(createEmptyGrid());
+    setAiState(createEmptyGrid());
   };
 
   const setTotalColors = (numColors) => {
@@ -159,12 +142,7 @@ export const Game = () => {
           showAiAnswer={showAiAnswer}
           setTotalColors={setTotalColors}
         />
-        <Board
-          colors={colors}
-          board={aiBoard}
-          setRow={setRow}
-          state={aiState}
-        />
+        <Board colors={colors} board={aiBoard} state={aiState} />
       </header>
     </div>
   );
