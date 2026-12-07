@@ -1,10 +1,10 @@
-const js = require("@eslint/js");
-const react = require("eslint-plugin-react");
-const reactHooks = require("eslint-plugin-react-hooks");
-const jsxA11y = require("eslint-plugin-jsx-a11y");
-const prettier = require("eslint-plugin-prettier");
+import js from "@eslint/js";
+import react from "eslint-plugin-react";
+import reactHooks from "eslint-plugin-react-hooks";
+import jsxA11y from "eslint-plugin-jsx-a11y";
+import prettier from "eslint-plugin-prettier";
 
-module.exports = [
+export default [
   js.configs.recommended,
   {
     files: ["**/*.{js,jsx}"],
@@ -26,12 +26,6 @@ module.exports = [
         window: "readonly",
         document: "readonly",
         console: "readonly",
-        process: "readonly",
-        require: "readonly",
-        module: "readonly",
-        exports: "readonly",
-        __dirname: "readonly",
-        __filename: "readonly",
       },
     },
     rules: {
@@ -60,15 +54,16 @@ module.exports = [
     languageOptions: {
       globals: {
         describe: "readonly",
+        it: "readonly",
         test: "readonly",
         expect: "readonly",
         beforeEach: "readonly",
         afterEach: "readonly",
-        jest: "readonly",
+        vi: "readonly",
       },
     },
   },
   {
-    ignores: ["build/**", "node_modules/**"],
+    ignores: ["build/**", "coverage/**", "dist/**", "node_modules/**"],
   },
 ];
